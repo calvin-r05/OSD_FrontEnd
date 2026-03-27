@@ -1,0 +1,41 @@
+<h2>Unauthorised Car List</h2>
+
+@if (unauthorisedCars$ | async; as unauthorisedCars) {
+  <div id="car-container">
+    @for (car of unauthorisedCars; track car._id) {
+      <div class="card my-3" style="width: 18rem;">
+        <img [src]="car.CarImage || 'https://via.placeholder.com/286x180?text=No+Image'" class="card-img-top" alt="Unauthorised car image">
+        <div class="card-body">
+          <h5 class="card-title">Unauthorised Vehicle</h5>
+          <p class="card-text">Make: {{ car.Make }}</p>
+          <p class="card-text">Model: {{ car.Model }}</p>
+          <p class="card-text">Colour: {{ car.Colour }}</p>
+          <p class="card-text">Registration: {{ car.Registration }}</p>
+          <p class="card-text">Location: {{ car.Location }}</p>
+          <p class="card-text">Clamped: {{ car.Clamped ? 'Yes' : 'No' }}</p>
+          <p class="card-text">Towed: {{ car.Towed ? 'Yes' : 'No' }}</p>
+          <p class="card-text">Incident Time: {{ car.IncidentTime | date:'dd/MM/yyyy HH:mm'}}</p>
+          <p class="card-text">Reported By: {{ car.ReportedByEmail }}</p>
+          <p class="card-text">Notes: {{ car.Notes }}</p>
+        </div>
+
+        <button
+          class="btn btn-danger"
+          type="button"
+          (click)="deleteUnauthorisedCar(car._id!)"
+        >
+          Delete
+        </button>
+        <button
+          class="btn btn-primary"
+          type="button"
+          (click)="goToUpdate(car._id!)"
+        >
+          Update
+        </button>
+      </div>
+    }
+  </div>
+} @else {
+  <p>Loading unauthorised cars...</p>
+}

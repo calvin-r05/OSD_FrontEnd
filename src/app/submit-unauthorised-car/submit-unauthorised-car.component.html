@@ -1,0 +1,106 @@
+<h1>Submit Unauthorised Car</h1>
+
+<form [formGroup]="unauthorisedCarForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Registration(Uppercase)</mat-label>
+      <input matInput formControlName="Registration" type="text">
+      <mat-error>
+        <span>Invalid Registration.</span>
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Make</mat-label>
+      <input matInput formControlName="Make" type="text">
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Model</mat-label>
+      <input matInput formControlName="Model" type="text">
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Colour</mat-label>
+      <input matInput formControlName="Colour" type="text">
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Link to image</mat-label>
+      <input matInput formControlName="CarImage" type="text">
+      <mat-error>
+        <span>Please enter a valid image URL.</span>
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Location</mat-label>
+      <input matInput formControlName="Location" type="text">
+      <mat-error>
+        <span>Location is required.</span>
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Notes</mat-label>
+      <input matInput formControlName="Notes" type="text">
+    </mat-form-field>
+  </div>
+
+
+  <div>
+  <label>
+    <input type="checkbox" formControlName="Clamped">
+    Clamped
+  </label>
+</div>
+
+<div>
+  <label>
+    <input type="checkbox" formControlName="Towed">
+    Towed
+  </label>
+</div>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Incident Time</mat-label>
+      <input matInput formControlName="IncidentTime" type="datetime-local">
+      <mat-error>
+        <span>Incident time is required.</span>
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Reported By Email</mat-label>
+      <input matInput formControlName="ReportedByEmail" type="email">
+      <mat-error>
+        <span>Please enter a valid email address.</span>
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <button
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="unauthorisedCarForm.invalid" >
+    Submit
+  </button>
+
+</form>
